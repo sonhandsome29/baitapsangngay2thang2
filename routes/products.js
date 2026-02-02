@@ -2,6 +2,15 @@ var express = require('express');
 var router = express.Router();
 let {ConvertTitleToSlug} = require('../utils/titleHandler')
 let {getMaxID} = require('../utils/IdHandler')
+let resolveMaxId = function (items) {
+  if (typeof getMaxID === 'function') {
+    return getMaxID(items);
+  }
+  let ids = items.map(function (e) {
+    return Number(e.id) || 0;
+  });
+  return Math.max(...ids);
+}
 let data = [
   {
     "id": 1,
@@ -456,9 +465,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/keVCVIa.jpeg",
-      "https://i.imgur.com/afHY7v2.jpeg",
-      "https://i.imgur.com/yAOihUe.jpeg"
+      "https://i.imgur.com/ZANVnHE.jpeg",
+      "https://i.imgur.com/4KxPPfZ.jpeg",
+      "https://i.imgur.com/1sT2BSS.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -468,7 +477,7 @@ let data = [
     "title": "Sleek Wireless Computer Mouse",
     "slug": "sleek-wireless-computer-mouse",
     "price": 10,
-    "description": "Experience smooth and precise navigation with this modern wireless mouse, featuring a glossy finish and a comfortable ergonomic design. Its responsive tracking and easy-to-use interface make it the perfect accessory for any desktop or laptop setup. The stylish blue hue adds a splash of color to your workspace, while its compact size ensures it fits neatly in your bag for on-the-go productivity.",
+    "description": "Enhance your computing experience with our sleek wireless mouse. Designed for comfort and precision, it features ergonomic contours and a smooth finish. The reliable wireless connectivity ensures lag-free performance, while the long-lasting battery life keeps you productive throughout your day. Ideal for both office and home use.",
     "category": {
       "id": 2,
       "name": "Electronics",
@@ -478,9 +487,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/w3Y8NwQ.jpeg",
-      "https://i.imgur.com/WJFOGIC.jpeg",
-      "https://i.imgur.com/dV4Nklf.jpeg"
+      "https://i.imgur.com/ZANVnHE.jpeg",
+      "https://i.imgur.com/3fXlBYC.jpeg",
+      "https://i.imgur.com/8xD3Qk4.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -490,7 +499,7 @@ let data = [
     "title": "Sleek Modern Laptop with Ambient Lighting",
     "slug": "sleek-modern-laptop-with-ambient-lighting",
     "price": 43,
-    "description": "Experience next-level computing with our ultra-slim laptop, featuring a stunning display illuminated by ambient lighting. This high-performance machine is perfect for both work and play, delivering powerful processing in a sleek, portable design. The vibrant colors add a touch of personality to your tech collection, making it as stylish as it is functional.",
+    "description": "Experience a seamless blend of style and performance with this sleek laptop. Featuring a thin and light design, it boasts an ambient backlit keyboard and a high-resolution display for an immersive viewing experience. Perfect for productivity and entertainment, this laptop is designed to keep up with your dynamic lifestyle.",
     "category": {
       "id": 2,
       "name": "Electronics",
@@ -500,9 +509,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/OKn1KFI.jpeg",
-      "https://i.imgur.com/G4f21Ai.jpeg",
-      "https://i.imgur.com/Z9oKRVJ.jpeg"
+      "https://i.imgur.com/ZANVnHE.jpeg",
+      "https://i.imgur.com/OkbdtFQ.jpeg",
+      "https://i.imgur.com/9DqEOV5.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -512,7 +521,7 @@ let data = [
     "title": "Sleek Modern Laptop for Professionals",
     "slug": "sleek-modern-laptop-for-professionals",
     "price": 97,
-    "description": "Experience cutting-edge technology and elegant design with our latest laptop model. Perfect for professionals on-the-go, this high-performance laptop boasts a powerful processor, ample storage, and a long-lasting battery life, all encased in a lightweight, slim frame for ultimate portability. Shop now to elevate your work and play.",
+    "description": "Step into modern computing with our Sleek Modern Laptop, tailored for professionals. Its minimalist design is complemented by vibrant ambient lighting, creating a stylish yet functional workspace. With powerful processing capabilities and a crisp display, this laptop seamlessly handles multitasking and productivity demands. The ergonomic keyboard ensures a comfortable typing experience, making it ideal for long hours of work. Its lightweight build is perfect for on-the-go use.",
     "category": {
       "id": 2,
       "name": "Electronics",
@@ -522,9 +531,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/ItHcq7o.jpeg",
-      "https://i.imgur.com/55GM3XZ.jpeg",
-      "https://i.imgur.com/tcNJxoW.jpeg"
+      "https://i.imgur.com/ZANVnHE.jpeg",
+      "https://i.imgur.com/yb9UQKL.jpeg",
+      "https://i.imgur.com/mWwek7p.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -534,7 +543,7 @@ let data = [
     "title": "Stylish Red & Silver Over-Ear Headphones",
     "slug": "stylish-red-silver-over-ear-headphones",
     "price": 39,
-    "description": "Immerse yourself in superior sound quality with these sleek red and silver over-ear headphones. Designed for comfort and style, the headphones feature cushioned ear cups, an adjustable padded headband, and a detachable red cable for easy storage and portability. Perfect for music lovers and audiophiles who value both appearance and audio fidelity.",
+    "description": "Dive into a rich audio experience with these stylish over-ear headphones, designed for both comfort and performance. The striking red and silver color scheme adds a touch of elegance, while the padded ear cushions provide long-lasting comfort. With its robust build and clear sound quality, these headphones are perfect for music lovers and audio enthusiasts alike.",
     "category": {
       "id": 2,
       "name": "Electronics",
@@ -544,9 +553,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/YaSqa06.jpeg",
-      "https://i.imgur.com/isQAliJ.jpeg",
-      "https://i.imgur.com/5B8UQfh.jpeg"
+      "https://i.imgur.com/ZANVnHE.jpeg",
+      "https://i.imgur.com/KIGW49u.jpeg",
+      "https://i.imgur.com/mWwek7p.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -556,7 +565,7 @@ let data = [
     "title": "Sleek Mirror Finish Phone Case",
     "slug": "sleek-mirror-finish-phone-case",
     "price": 27,
-    "description": "Enhance your smartphone's look with this ultra-sleek mirror finish phone case. Designed to offer style with protection, the case features a reflective surface that adds a touch of elegance while keeping your device safe from scratches and impacts. Perfect for those who love a minimalist and modern aesthetic.",
+    "description": "Protect your phone in style with this sleek mirror finish case. Its reflective surface provides a modern aesthetic, while the durable build keeps your device safe from scratches and minor impacts. The slim profile ensures it fits comfortably in your hand or pocket, making it both fashionable and functional.",
     "category": {
       "id": 2,
       "name": "Electronics",
@@ -566,9 +575,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/yb9UQKL.jpeg",
-      "https://i.imgur.com/m2owtQG.jpeg",
-      "https://i.imgur.com/bNiORct.jpeg"
+      "https://i.imgur.com/ZANVnHE.jpeg",
+      "https://i.imgur.com/cBuLvBi.jpeg",
+      "https://i.imgur.com/0qQBkxX.jpg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -578,7 +587,7 @@ let data = [
     "title": "Sleek Smartwatch with Vibrant Display",
     "slug": "sleek-smartwatch-with-vibrant-display",
     "price": 16,
-    "description": "Experience modern timekeeping with our high-tech smartwatch, featuring a vivid touch screen display, customizable watch faces, and a comfortable blue silicone strap. This smartwatch keeps you connected with notifications and fitness tracking while showcasing exceptional style and versatility.",
+    "description": "Stay connected in style with this sleek smartwatch featuring a vibrant display. Perfect for tracking your fitness goals, receiving notifications, and enhancing your daily routine. Its modern design makes it a versatile accessory for any outfit.",
     "category": {
       "id": 2,
       "name": "Electronics",
@@ -588,9 +597,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/LGk9Jn2.jpeg",
-      "https://i.imgur.com/1ttYWaI.jpeg",
-      "https://i.imgur.com/sPRWnJH.jpeg"
+      "https://i.imgur.com/ZANVnHE.jpeg",
+      "https://i.imgur.com/lU9N8dZ.jpeg",
+      "https://i.imgur.com/OqD3G6M.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -600,7 +609,7 @@ let data = [
     "title": "Sleek Modern Leather Sofa",
     "slug": "sleek-modern-leather-sofa",
     "price": 53,
-    "description": "Enhance the elegance of your living space with our Sleek Modern Leather Sofa. Designed with a minimalist aesthetic, it features clean lines and a luxurious leather finish. The robust metal legs provide stability and support, while the plush cushions ensure comfort. Perfect for contemporary homes or office waiting areas, this sofa is a statement piece that combines style with practicality.",
+    "description": "Elevate your living space with our Sleek Modern Leather Sofa. This sophisticated piece features a minimalist design, clean lines, and premium leather upholstery, making it a stylish and comfortable addition to any home. With ample seating space and a sturdy wooden frame, it's perfect for lounging or entertaining guests.",
     "category": {
       "id": 3,
       "name": "Furniture",
@@ -612,7 +621,7 @@ let data = [
     "images": [
       "https://i.imgur.com/Qphac99.jpeg",
       "https://i.imgur.com/dJjpEgG.jpeg",
-      "https://i.imgur.com/MxJyADq.jpeg"
+      "https://i.imgur.com/MxX4YVf.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -622,7 +631,7 @@ let data = [
     "title": "Mid-Century Modern Wooden Dining Table",
     "slug": "mid-century-modern-wooden-dining-table",
     "price": 24,
-    "description": "Elevate your dining room with this sleek Mid-Century Modern dining table, featuring an elegant walnut finish and tapered legs for a timeless aesthetic. Its sturdy wood construction and minimalist design make it a versatile piece that fits with a variety of decor styles. Perfect for intimate dinners or as a stylish spot for your morning coffee.",
+    "description": "This mid-century modern wooden dining table brings timeless elegance to your dining room. Crafted from high-quality wood, it features a smooth finish and clean lines that complement any decor. Its sturdy construction ensures durability, while its stylish design makes it a perfect centerpiece for family meals and gatherings.",
     "category": {
       "id": 3,
       "name": "Furniture",
@@ -632,9 +641,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/DMQHGA0.jpeg",
-      "https://i.imgur.com/qrs9QBg.jpeg",
-      "https://i.imgur.com/XVp8T1I.jpeg"
+      "https://i.imgur.com/Qphac99.jpeg",
+      "https://i.imgur.com/TxCBWO6.jpeg",
+      "https://i.imgur.com/5iWc0gx.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -644,7 +653,7 @@ let data = [
     "title": "Elegant Golden-Base Stone Top Dining Table",
     "slug": "elegant-golden-base-stone-top-dining-table",
     "price": 66,
-    "description": "Elevate your dining space with this luxurious table, featuring a sturdy golden metal base with an intricate rod design that provides both stability and chic elegance. The smooth stone top in a sleek round shape offers a robust surface for your dining pleasure. Perfect for both everyday meals and special occasions, this table easily complements any modern or glam decor.",
+    "description": "This elegant dining table features a luxurious golden base and a sophisticated stone top, combining durability with upscale design. Perfect for hosting dinner parties, it adds a touch of glamour to your dining area.",
     "category": {
       "id": 3,
       "name": "Furniture",
@@ -654,9 +663,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/NWIJKUj.jpeg",
-      "https://i.imgur.com/Jn1YSLk.jpeg",
-      "https://i.imgur.com/VNZRvx5.jpeg"
+      "https://i.imgur.com/Qphac99.jpeg",
+      "https://i.imgur.com/TbQ6s0r.jpeg",
+      "https://i.imgur.com/R3iobJA.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -666,7 +675,7 @@ let data = [
     "title": "Modern Elegance Teal Armchair",
     "slug": "modern-elegance-teal-armchair",
     "price": 25,
-    "description": "Elevate your living space with this beautifully crafted armchair, featuring a sleek wooden frame that complements its vibrant teal upholstery. Ideal for adding a pop of color and contemporary style to any room, this chair provides both superb comfort and sophisticated design. Perfect for reading, relaxing, or creating a cozy conversation nook.",
+    "description": "Add a touch of sophistication to your living space with this modern elegance teal armchair. Featuring a sleek design, plush upholstery, and sturdy wooden legs, this armchair combines comfort and style, making it the perfect accent piece for any room.",
     "category": {
       "id": 3,
       "name": "Furniture",
@@ -676,9 +685,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/6wkyyIN.jpeg",
-      "https://i.imgur.com/Ald3Rec.jpeg",
-      "https://i.imgur.com/dIqo03c.jpeg"
+      "https://i.imgur.com/Qphac99.jpeg",
+      "https://i.imgur.com/TxCBWO6.jpeg",
+      "https://i.imgur.com/5iWc0gx.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -688,7 +697,7 @@ let data = [
     "title": "Elegant Solid Wood Dining Table",
     "slug": "elegant-solid-wood-dining-table",
     "price": 67,
-    "description": "Enhance your dining space with this sleek, contemporary dining table, crafted from high-quality solid wood with a warm finish. Its sturdy construction and minimalist design make it a perfect addition for any home looking for a touch of elegance. Accommodates up to six guests comfortably and includes a striking fruit bowl centerpiece. The overhead lighting is not included.",
+    "description": "This elegant solid wood dining table is crafted from high-quality materials, with a beautiful finish that highlights the natural wood grain. Its robust design ensures durability and makes it a perfect center piece for your dining room or kitchen.",
     "category": {
       "id": 3,
       "name": "Furniture",
@@ -698,9 +707,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/4lTaHfF.jpeg",
-      "https://i.imgur.com/JktHE1C.jpeg",
-      "https://i.imgur.com/cQeXQMi.jpeg"
+      "https://i.imgur.com/Qphac99.jpeg",
+      "https://i.imgur.com/TxCBWO6.jpeg",
+      "https://i.imgur.com/5iWc0gx.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -710,7 +719,7 @@ let data = [
     "title": "Modern Minimalist Workstation Setup",
     "slug": "modern-minimalist-workstation-setup",
     "price": 49,
-    "description": "Elevate your home office with our Modern Minimalist Workstation Setup, featuring a sleek wooden desk topped with an elegant computer, stylish adjustable wooden desk lamp, and complimentary accessories for a clean, productive workspace. This setup is perfect for professionals seeking a contemporary look that combines functionality with design.",
+    "description": "This modern minimalist workstation setup features a sleek wooden desk, a minimalistic computer monitor stand, and an ergonomic chair to boost productivity and comfort. Perfect for home offices or professional environments, it offers a clean and organized workspace.",
     "category": {
       "id": 3,
       "name": "Furniture",
@@ -720,9 +729,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/3oXNBst.jpeg",
-      "https://i.imgur.com/ErYYZnT.jpeg",
-      "https://i.imgur.com/boBPwYW.jpeg"
+      "https://i.imgur.com/Qphac99.jpeg",
+      "https://i.imgur.com/TxCBWO6.jpeg",
+      "https://i.imgur.com/5iWc0gx.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -732,7 +741,7 @@ let data = [
     "title": "Modern Ergonomic Office Chair",
     "slug": "modern-ergonomic-office-chair",
     "price": 71,
-    "description": "Elevate your office space with this sleek and comfortable Modern Ergonomic Office Chair. Designed to provide optimal support throughout the workday, it features an adjustable height mechanism, smooth-rolling casters for easy mobility, and a cushioned seat for extended comfort. The clean lines and minimalist white design make it a versatile addition to any contemporary workspace.",
+    "description": "This modern ergonomic office chair is designed for optimal support and comfort during long hours of work. Featuring a breathable mesh back, adjustable armrests, and a cushioned seat, it promotes good posture and reduces strain. The sleek design fits seamlessly into any office or home workspace.",
     "category": {
       "id": 3,
       "name": "Furniture",
@@ -742,8 +751,9 @@ let data = [
       "updatedAt": "2026-02-01T19:28:25.000Z"
     },
     "images": [
-      "https://i.imgur.com/3dU0m72.jpeg",
-      "https://i.imgur.com/zPU3EVa.jpeg"
+      "https://i.imgur.com/Qphac99.jpeg",
+      "https://i.imgur.com/TxCBWO6.jpeg",
+      "https://i.imgur.com/5iWc0gx.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -753,7 +763,7 @@ let data = [
     "title": "Futuristic Holographic Soccer Cleats",
     "slug": "futuristic-holographic-soccer-cleats",
     "price": 39,
-    "description": "Step onto the field and stand out from the crowd with these eye-catching holographic soccer cleats. Designed for the modern player, these cleats feature a sleek silhouette, lightweight construction for maximum agility, and durable studs for optimal traction. The shimmering holographic finish reflects a rainbow of colors as you move, ensuring that you'll be noticed for both your skills and style. Perfect for the fashion-forward athlete who wants to make a statement.",
+    "description": "Step into the future with these dazzling soccer cleats. Featuring a holographic finish that catches the light from every angle, these cleats are designed for both performance and style. The lightweight construction and cushioned insole ensure maximum comfort during play, while the durable outsole provides excellent traction on the field.",
     "category": {
       "id": 4,
       "name": "Shoes",
@@ -764,8 +774,8 @@ let data = [
     },
     "images": [
       "https://i.imgur.com/qNOjJje.jpeg",
-      "https://i.imgur.com/NjfCFnu.jpeg",
-      "https://i.imgur.com/eYtvXS1.jpeg"
+      "https://i.imgur.com/7JDs96V.jpeg",
+      "https://i.imgur.com/jGKB7Jc.jpeg"
     ],
     "creationAt": "2026-02-01T19:28:25.000Z",
     "updatedAt": "2026-02-01T19:28:25.000Z"
@@ -1167,14 +1177,32 @@ let data = [
 router.get('/', function (req, res, next) {
   let queries = req.query;
   let titleQ = queries.title ? queries.title : '';
-  let minPrice = queries.minPrice ? queries.minPrice : 0;
-  let maxPrice = queries.maxPrice ? queries.maxPrice : 1E6;
-  let page = queries.page ? queries.page : 1;
-  let limit = queries.limit ? queries.limit : 10;
+  let slugQ = queries.slug ? queries.slug : '';
+  let minPrice = queries.minPrice ? Number(queries.minPrice) : 0;
+  let maxPrice = queries.maxPrice ? Number(queries.maxPrice) : 1E6;
+  let page = queries.page ? Number(queries.page) : 1;
+  let limit = queries.limit ? Number(queries.limit) : 10;
+
+  if (queries.page && (!Number.isInteger(page) || page <= 0)) {
+    return res.status(400).send({ message: 'page must be a positive integer' });
+  }
+  if (queries.limit && (!Number.isInteger(limit) || limit <= 0)) {
+    return res.status(400).send({ message: 'limit must be a positive integer' });
+  }
+  if (queries.minPrice && Number.isNaN(minPrice)) {
+    return res.status(400).send({ message: 'minPrice must be a number' });
+  }
+  if (queries.maxPrice && Number.isNaN(maxPrice)) {
+    return res.status(400).send({ message: 'maxPrice must be a number' });
+  }
+  if (maxPrice < minPrice) {
+    return res.status(400).send({ message: 'maxPrice must be greater than or equal to minPrice' });
+  }
   console.log(queries);
   let result = data.filter(
     function (e) {
       return (!e.isDeleted) && e.title.includes(titleQ) &&
+        (!slugQ || e.slug === slugQ) &&
         e.price >= minPrice && e.price <= maxPrice
     }
   );
@@ -1199,11 +1227,27 @@ router.get('/:id', function (req, res, next) {
 
 
 router.post('/', function (req, res, next) {
+  let requiredFields = ['title', 'price', 'description', 'category', 'images'];
+  for (const field of requiredFields) {
+    let value = req.body[field];
+    let isEmptyArray = Array.isArray(value) && value.length === 0;
+    let isEmptyObject = value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0;
+    if (value === undefined || value === null || value === '' || isEmptyArray || isEmptyObject) {
+      return res.status(400).send({ message: `${field} is required` });
+    }
+  }
+
+  let price = Number(req.body.price);
+  if (Number.isNaN(price)) {
+    return res.status(400).send({ message: 'price must be a number' });
+  }
+
+  let title = req.body.title;
   let newObj = {
-    id: (getMaxID(data) + 1) + '',
-    title: req.body.title,
-    slug: ConvertTitleToSlug(req.body.title),
-    price: req.body.price,
+    id: (resolveMaxId(data) + 1) + '',
+    title: title,
+    slug: ConvertTitleToSlug(title),
+    price: price,
     description: req.body.description,
     category: req.body.category,
     images: req.body.images,

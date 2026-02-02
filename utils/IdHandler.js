@@ -1,9 +1,12 @@
-
 module.exports = {
-    getMaxID: function (data) {
-        let ids = data.map(e => {
-            return e.id
-        })
-        return Math.max(...ids)
+    ConvertTitleToSlug: function (title) {
+        if (!title) {
+            return '';
+        }
+        let result = title.toString().toLowerCase();
+        result = result.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        result = result.replace(/[^a-z0-9]+/g, '-');
+        result = result.replace(/-+/g, '-').replace(/^-|-$/g, '');
+        return result;
     }
 }
